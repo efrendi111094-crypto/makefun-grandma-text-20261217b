@@ -29,6 +29,10 @@ def compose() -> str:
 
 
 def check(text: str) -> None:
+    if SOUP_MONEY <= 0 or not 1 <= CALL_HOUR <= 12:
+        raise ValueError("soup money must be positive, call hour within 1-12")
+    if not AUDIENCE_ALREADY_TOLD.strip() or AUDIENCE_ALREADY_TOLD not in text:
+        raise ValueError("the already-told audience must appear in the text")
     if text != text.strip() or not text:
         raise ValueError("text must be non-empty with no padding")
     if len(text.splitlines()) != 1:
